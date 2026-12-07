@@ -1,7 +1,7 @@
 # Anabit_Smart_Toaster_Oven
 # Anabit Wireless Toaster Oven Controller
 
-Arduino firmware and an Android phone web app for adding thermocouple feedback, timed cooking, and wireless control to a toaster oven using the **Anabit AIoT Precision Logger with ESP32-S3**.
+Arduino firmware and an Android phone web app for adding thermocouple feedback, timed cooking, and wireless control to a toaster oven using the **Anabit AIoT Precision Logger with ESP32-S3** https://anabit.co/products/aiot-precision-logger
 
 The logger controls the oven locally. The phone sets the cooking mode, temperature, timer, and heating profile, then displays live status over Bluetooth Low Energy (BLE). Temperature accuracy and overshoot depend on the probes, installation, calibration, load, and controller tuning; no universal accuracy specification is claimed.
 
