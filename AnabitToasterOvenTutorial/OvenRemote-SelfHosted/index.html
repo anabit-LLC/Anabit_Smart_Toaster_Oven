@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#333333"><meta name="description" content="A Bluetooth remote for your Anabit precision toaster oven controller.">
+  <title>Anabit · Oven Remote</title>
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./style.css?v=5"><script type="module" src="./app.mjs?v=5"></script>
+</head>
+<body>
+<div class="brand-stripe" aria-hidden="true"></div>
+<main class="app">
+  <header class="header"><img src="./assets/anabit-logo.png" alt="Anabit" class="logo" width="160" height="53"><span class="product-label">precision control</span></header>
+  <section class="heading-row"><div><p class="eyebrow">AIoT Precision Logger</p><h1>OVEN REMOTE</h1></div><button id="install" class="icon-button" hidden aria-label="Install app" title="Install app">＋</button></section>
+  <section class="connection card" aria-label="Bluetooth connection"><div><strong id="connection-title">Your oven, connected.</strong><p id="connection-text">Connect to AnabitOven over Bluetooth.</p></div><div class="connection-actions"><button id="connect" class="button compact">Connect</button><button id="disconnect" class="button outline compact" disabled hidden>Disconnect</button></div></section>
+  <div id="demo-banner" class="notice demo" hidden><strong>DEMO MODE</strong><span>No oven is connected.</span><button id="exit-demo" class="text-button">Exit demo</button></div>
+  <div id="browser-note" class="notice" hidden>Open this app in Chrome on Android to connect over Bluetooth.</div>
+  <div id="message" class="notice" role="status" aria-live="polite" hidden><span id="message-text"></span><button id="dismiss-message" class="text-button" aria-label="Dismiss message">Dismiss</button></div>
+  <section class="temperature-panel" aria-label="Live oven temperature">
+    <div class="panel-top"><span class="eyebrow">OVEN TEMPERATURE</span><span id="phase" class="phase">Not connected</span></div>
+    <div class="temperature"><span id="temperature">—</span><span id="temperature-unit">°C</span></div>
+    <p id="active-mode" class="reading-age">Selected probe readings appear after connecting.</p>
+    <div class="temperature-meta"><span>Target <strong id="target">—</strong></span><span class="peak-pill">Peak <strong id="peak">—</strong></span></div>
+    <div class="power-row"><span id="heater-label">Heating power</span><strong id="duty">—</strong></div><div class="power-track"><div id="power-fill"></div></div>
+    <p id="reading-age" class="reading-age">Live readings appear after connecting.</p>
+  </section>
+  <section class="timer-card card" aria-label="Oven timer"><div><p class="eyebrow">TIME REMAINING</p><div id="remaining" class="timer-value">—:—</div></div><div class="timer-description"><strong id="timer-state">Ready when you are</strong><p id="timer-note">Choose your temperature and timer below.</p></div></section>
+  <section id="fault-card" class="notice fault" hidden><div><strong id="fault-title">Oven fault</strong><p id="fault-text"></p></div><button id="clear" class="button outline compact">Clear</button></section>
+  <section class="settings-card card" aria-labelledby="settings-title">
+    <div class="section-title"><h2 id="settings-title">YOUR SETTINGS</h2><span id="settings-lock">Applied when you start</span></div>
+    <fieldset id="settings-fields"><legend class="sr-only">Temperature and timer settings</legend>
+      <div class="preheat-setting"><span class="field-label">cooking mode</span><fieldset id="mode-fields"><legend class="sr-only">Cooking mode</legend><div class="radio-options"><label><input type="radio" name="mode" value="TOAST" checked><span><strong>Toast</strong><small>Top + bottom elements · top probe</small></span></label><label><input type="radio" name="mode" value="BAKE"><span><strong>Bake</strong><small>Bottom element · bottom probe</small></span></label><label><input type="radio" name="mode" value="BROIL"><span><strong>Broil</strong><small>Top element · top probe</small></span></label></div></fieldset><p id="mode-note" class="field-note">Toast · both elements · top probe</p></div>
+      <div class="temperature-setting"><label for="set-temperature">temperature</label><div class="input-with-unit"><input id="set-temperature" type="number" inputmode="decimal" min="30" max="250" step="0.1" value="165" autocomplete="off"><span id="input-unit">°C</span></div><div class="segmented" role="group" aria-label="Temperature unit"><button id="unit-c" type="button" aria-pressed="true">°C</button><button id="unit-f" type="button" aria-pressed="false">°F</button></div></div>
+      <div class="timer-setting"><label for="minutes">timer duration</label><div class="duration-inputs"><div><input id="minutes" type="number" inputmode="numeric" min="0" max="240" step="1" value="20" autocomplete="off"><label for="minutes">minutes</label></div><span aria-hidden="true">:</span><div><input id="seconds" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" autocomplete="off"><label for="seconds">seconds</label></div></div></div>
+      <div class="preheat-setting"><span class="field-label">start the timer</span><div class="radio-options"><label><input type="radio" name="preheat" value="IN" checked><span><strong>When the oven starts</strong><small>Preheat included</small></span></label><label><input type="radio" name="preheat" value="EX"><span><strong>When it reaches temperature</strong><small>Preheat excluded</small></span></label></div></div>
+      <div class="preheat-setting"><span class="field-label">heating profile</span><fieldset id="profile-fields"><legend class="sr-only">Heating profile</legend><div class="radio-options"><label><input type="radio" name="heat" value="P" checked><span><strong>Precision</strong><small>Backs off earlier · less overshoot</small></span></label><label><input type="radio" name="heat" value="F"><span><strong>Fast preheat</strong><small>Full power to target · more overshoot</small></span></label></div></fieldset><p id="profile-note" class="field-note">Precision prioritizes a gentler approach to temperature.</p></div>
+    </fieldset><p id="range-note" class="field-note">30–250°C · up to 4 hours</p>
+  </section>
+  <section class="trend-card card" aria-label="Temperature trend"><div class="section-title"><h2>TEMPERATURE TREND</h2><span id="trend-period">Waiting for readings</span></div><svg id="trend" viewBox="0 0 440 100" role="img" aria-label="Recent measured oven temperature"><path class="grid-line" d="M0 25H440M0 75H440"/><path id="trend-path" d=""/></svg><div class="trend-labels"><span id="trend-low">—</span><span id="trend-high">—</span></div></section>
+  <details class="details"><summary>connection &amp; diagnostics</summary><div class="detail-content"><p>Close your BLE UART terminal before connecting here. With the updated sketch, an active run continues if you close this app or disconnect. Reconnect for live temperature and remaining time. To stop heating, use Stop oven and wait for confirmation before disconnecting. Older sketches may stop on disconnect.</p><div class="detail-buttons"><button id="refresh" class="button outline compact" disabled>Refresh status</button><button id="diagnostics" class="button outline compact" disabled>Read diagnostics</button></div><pre id="diagnostic-output">No diagnostics requested.</pre><p class="small">For installation: Chrome menu → Add to Home screen → Install.</p></div></details>
+  <footer><span>analog precision. digital control.</span><button id="demo" class="text-button">Try a demo</button></footer>
+  <div class="action-bar"><button id="stop" class="button stop" disabled><span aria-hidden="true">■</span> Stop oven</button><button id="start" class="button start" disabled><span aria-hidden="true">▶</span> Start oven</button></div>
+</main>
+</body></html>
